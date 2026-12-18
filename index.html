@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Українська латиниця</title>
+  <meta name="description" content="Встав український текст і побач його латиницею.">
+  <meta property="og:title" content="Українська латиниця">
+  <meta property="og:description" content="Встав український текст і побач його латиницею.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;750&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="converter.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <section class="band converter">
+    <div class="content">
+      <h1>Українська латиниця<br>Ukraïnśka latynycä</h1>
+
+      <div class="fields">
+        <div>
+          <label for="source">Кирилиця</label>
+          <textarea id="source" lang="uk" spellcheck="false">Це приклад тексту українською латиницею, сюди можна вставити будь-який свій.</textarea>
+        </div>
+        <div>
+          <label for="result">Latynycä</label>
+          <textarea id="result" lang="uk-Latn" spellcheck="false" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="copy" class="primary" type="button">Скопіювати</button>
+        <button id="clear" type="button">Очистити</button>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+  </section>
+
+  <section id="layout" class="band layout" hidden>
+    <div class="content">
+      <h2>Розкладка для Windows</h2>
+      <p>
+        Це англійська розкладка, де <kbd>`</kbd> дає ş,
+        а <kbd>q</kbd> і <kbd>w</kbd> ставлять позначки:
+        <kbd>q</kbd> <kbd>n</kbd> → ń,
+        <kbd>q</kbd> <kbd>a</kbd> → ä,
+        <kbd>w</kbd> <kbd>s</kbd> → š.
+      </p>
+      <a id="layout-download" class="download" href="#layout">Встановити розкладку</a>
+      <p>
+        Завантажиться архів. Розпакуй його повністю, запусти setup.exe,
+        потім вийди із системи й зайди знову. Windows може попередити
+        про невідомого видавця, бо інсталятор без платного підпису.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="content">
+      <h2>Літери</h2>
+      <div id="alphabet" class="alphabet"></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="content">
+      <h2>Правила</h2>
+      <ul class="rules">
+        <li>
+          <b>няня → nänä, синє → syně</b>
+          Я, ю, є після приголосної: ä, ü, ě.
+        </li>
+        <li>
+          <b>яблуко → jabluko, п'ять → pjať</b>
+          У всіх інших місцях: ja, ju, je. Апостроф зникає.
+        </li>
+        <li>
+          <b>кінь → kiń, сьогодні → śohodni</b>
+          М'який знак стає позначкою на приголосній.
+        </li>
+        <li>
+          <b>їжак → ïžak, під'їзд → pidïzd</b>
+          Ї завжди ï.
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</body>
+</html>
