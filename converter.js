@@ -1,3 +1,4 @@
+// Copyright (C) 2026 Xxqwdi. SPDX-License-Identifier: GPL-3.0-or-later
 const LETTERS = {
   а: 'a', б: 'b', в: 'v', г: 'h', ґ: 'g', д: 'd', е: 'e', ж: 'ž',
   з: 'z', и: 'y', і: 'i', ї: 'ï', й: 'j', к: 'k', л: 'l', м: 'm',
