@@ -1,4 +1,5 @@
 // Copyright (C) 2026 Xxqwdi. SPDX-License-Identifier: GPL-3.0-or-later
+
 const source = document.getElementById('source');
 const result = document.getElementById('result');
 const sourceLabel = document.getElementById('source-label');
