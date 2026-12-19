@@ -38,6 +38,12 @@ h2 {
   line-height: 1.1;
 }
 
+h3 {
+  margin: 32px 0 8px;
+  font-size: 21px;
+  line-height: 1.2;
+}
+
 :focus-visible {
   outline: 3px solid var(--dill);
   outline-offset: 2px;
@@ -163,6 +169,37 @@ button.primary {
   font-size: 27px;
   font-weight: 600;
   line-height: 1.2;
+}
+
+.special {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.special-letter {
+  padding: 9px 4px;
+  border: 2px dashed var(--border);
+  text-align: center;
+}
+
+.special-letter b {
+  display: block;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.special p {
+  max-width: 68ch;
+  margin: 2px 0 0;
+}
+
+.note {
+  max-width: 68ch;
+  margin: 0 0 18px;
 }
 
 .rules {
