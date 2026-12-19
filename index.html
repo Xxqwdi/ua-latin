@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Українська латиниця</title>
-  <meta name="description" content="Встав український текст і побач його латиницею.">
+  <meta name="description" content="Встав український текст і побач його латиницею або навпаки.">
   <meta property="og:title" content="Українська латиниця">
-  <meta property="og:description" content="Встав український текст і побач його латиницею.">
+  <meta property="og:description" content="Встав український текст і побач його латиницею або навпаки.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;750&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="converter.js" defer></script>
@@ -18,20 +18,25 @@
     <div class="content">
       <h1>Українська латиниця<br>Ukraïnśka latynycä</h1>
 
-      <div class="fields">
-        <div>
-          <label for="source">Кирилиця</label>
-          <textarea id="source" lang="uk" spellcheck="false">Це приклад тексту українською латиницею, сюди можна вставити будь-який свій.</textarea>
-        </div>
-        <div>
-          <label for="result">Latynycä</label>
-          <textarea id="result" lang="uk-Latn" spellcheck="false" readonly></textarea>
-        </div>
+      <div class="direction">
+        <label id="source-label" for="source">Кирилиця</label>
+        <button id="swap" type="button" aria-label="Поміняти напрямок" title="Поміняти напрямок">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4"/>
+          </svg>
+        </button>
+        <label id="result-label" for="result">Latynycä</label>
       </div>
 
-      <div class="buttons">
-        <button id="copy" class="primary" type="button">Скопіювати</button>
-        <button id="clear" type="button">Очистити</button>
+      <div class="fields">
+        <div class="field">
+          <textarea id="source" lang="uk" spellcheck="false" autocorrect="off">Це приклад тексту українською латиницею, сюди можна вставити будь-який свій.</textarea>
+          <button id="clear" type="button">Очистити</button>
+        </div>
+        <div class="field">
+          <textarea id="result" lang="uk-Latn" spellcheck="false" readonly></textarea>
+          <button id="copy" class="primary" type="button">Скопіювати</button>
+        </div>
       </div>
       <p id="status" role="status"></p>
     </div>

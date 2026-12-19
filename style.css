@@ -63,19 +63,45 @@ h3 {
   color: #ffffff;
 }
 
+.direction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.direction label {
+  font-weight: 600;
+}
+
+#result-label {
+  text-align: right;
+}
+
+#swap {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  padding: 0;
+}
+
+#swap path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
 textarea {
+  display: block;
   width: 100%;
   height: clamp(190px, 36vh, 420px);
   padding: 14px;
@@ -87,11 +113,8 @@ textarea {
   resize: vertical;
 }
 
-.buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+.field button {
+  margin-top: 14px;
 }
 
 button {
@@ -217,8 +240,72 @@ button.primary {
 }
 
 @media (max-width: 640px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .layout {
+    order: 1;
+  }
+
+  .converter {
+    padding-top: 16px;
+    padding-bottom: 12px;
+  }
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: 25px;
+  }
+
   .fields {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--field);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .field + .field {
+    border-top: 1px solid var(--border);
+  }
+
+  .field:focus-within {
+    box-shadow: inset 0 0 0 3px var(--dill);
+  }
+
+  textarea {
+    height: clamp(112px, 21svh, 200px);
+    padding-bottom: 4px;
+    border-radius: 0;
+    background: none;
+    resize: none;
+  }
+
+  textarea:focus-visible {
+    outline: none;
+  }
+
+  .field button {
+    align-self: flex-end;
+    min-height: 44px;
+    margin: 4px 8px 8px;
+    padding: 0 16px;
+  }
+
+  #clear {
+    border-color: transparent;
+    color: var(--text);
+  }
+
+  #status {
+    margin-top: 8px;
   }
 
   .alphabet {

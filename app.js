@@ -1,14 +1,46 @@
 const source = document.getElementById('source');
 const result = document.getElementById('result');
+const sourceLabel = document.getElementById('source-label');
+const resultLabel = document.getElementById('result-label');
 const statusLine = document.getElementById('status');
 
-function update() {
-  result.value = convert(source.value);
+const CYRILLIC = {
+  name: 'Кирилиця',
+  lang: 'uk',
+  convert,
+  foreignLetters: /[ыэёъ]/i,
+  warning: 'У тексті є російські літери (ы, э, ё, ъ). Вони лишилися без змін.',
+};
 
-  const hasRussianLetters = /[ыэёъ]/i.test(source.value);
-  statusLine.textContent = hasRussianLetters
-    ? 'У тексті є російські літери (ы, э, ё, ъ). Вони лишилися без змін.'
-    : '';
+const LATIN = {
+  name: 'Latynycä',
+  lang: 'uk-Latn',
+  convert: convertBack,
+  foreignLetters: /[qw]/i,
+  warning: 'У тексті є літери q або w, яких немає в українській латиниці. Вони лишилися без змін.',
+};
+
+let from = CYRILLIC;
+let to = LATIN;
+
+function update() {
+  result.value = from.convert(source.value);
+  statusLine.textContent = from.foreignLetters.test(source.value) ? from.warning : '';
+}
+
+function swapDirection() {
+  const text = result.value;
+  [from, to] = [to, from];
+
+  sourceLabel.textContent = from.name;
+  resultLabel.textContent = to.name;
+  source.lang = from.lang;
+  result.lang = to.lang;
+
+  source.value = text;
+  source.scrollTop = 0;
+  update();
+  result.scrollTop = 0;
 }
 
 async function copyResult() {
@@ -29,6 +61,7 @@ function clearSource() {
 }
 
 source.addEventListener('input', update);
+document.getElementById('swap').addEventListener('click', swapDirection);
 document.getElementById('copy').addEventListener('click', copyResult);
 document.getElementById('clear').addEventListener('click', clearSource);
 

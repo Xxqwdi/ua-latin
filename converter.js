@@ -106,3 +106,75 @@ function convert(input) {
 
   return result;
 }
+
+const FROM_LATIN = {
+  ...Object.fromEntries(Object.entries(LETTERS).map(([cyrillic, latin]) => [latin, cyrillic])),
+  ...Object.fromEntries(Object.entries(AFTER_CONSONANT).map(([cyrillic, latin]) => [latin, cyrillic])),
+};
+
+const FROM_SOFT = Object.fromEntries(
+  Object.entries(SOFT_CONSONANTS).map(([cyrillic, latin]) => [latin, cyrillic]),
+);
+
+const FROM_J = { a: 'я', u: 'ю', e: 'є' };
+
+const ACUTE = '\u0301';
+
+function separateStress(char) {
+  const parts = char.normalize('NFD');
+  const lower = char.toLowerCase();
+
+  if (!parts.endsWith(ACUTE) || lower in FROM_SOFT) return char;
+  return parts.slice(0, -1).normalize('NFC') + ACUTE;
+}
+
+function convertBack(input) {
+  const text = [...input.normalize('NFC')].map(separateStress).join('');
+  const isHard = (char) => isConsonant(FROM_LATIN[char.toLowerCase()] ?? '');
+  const hasNoSoftPair = (char) => {
+    const cyrillic = FROM_LATIN[char.toLowerCase()] ?? '';
+    return isConsonant(cyrillic) && !(cyrillic in SOFT_CONSONANTS);
+  };
+  let result = '';
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const lower = char.toLowerCase();
+    const previous = text[i - 1] ?? '';
+    const next = text[i + 1] ?? '';
+    const matchCase = (letter) => (char === lower ? letter : letter.toUpperCase());
+
+    if (lower in FROM_SOFT) {
+      result += matchCase(FROM_SOFT[lower]) + (isAllCaps(text, i) ? 'Ь' : 'ь');
+      continue;
+    }
+
+    if (lower === 'ö') {
+      result += matchCase('ьо');
+      continue;
+    }
+
+    if (lower === 'j') {
+      const isSoftSign = hasNoSoftPair(previous) && !/[aueoiyï]/i.test(next);
+      if (isSoftSign) {
+        result += matchCase('ь');
+        continue;
+      }
+
+      const vowel = FROM_J[next.toLowerCase()];
+      if (vowel) {
+        const afterSoftSign = previous.toLowerCase() === 'j' && hasNoSoftPair(text[i - 2] ?? '');
+        if (isHard(previous) || afterSoftSign) result += "'";
+        result += matchCase(vowel);
+        i++;
+        continue;
+      }
+    }
+
+    if (lower === 'ï' && isHard(previous)) result += "'";
+
+    result += lower in FROM_LATIN ? matchCase(FROM_LATIN[lower]) : char;
+  }
+
+  return result;
+}
