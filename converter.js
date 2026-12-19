@@ -11,14 +11,16 @@ const SOFT_CONSONANTS = {
 
 const AFTER_CONSONANT = { я: 'ä', ю: 'ü', є: 'ě' };
 
+const AFTER_SOFT_SIGN = { ...AFTER_CONSONANT, о: 'ö' };
+
 const AFTER_J = { я: 'a', ю: 'u', є: 'e' };
 
 const CONSONANTS = 'бвгґджзклмнпрстфхцчшщ';
-const APOSTROPHES = "'’ʼ`′‘";
-const COMBINING_ACUTE = '\u0301';
+const APOSTROPHES = "'’ʼ`′‘´";
+const SENTENCE_END = /[.!?…]/;
 
 function isLetter(char) {
-  return /\p{L}/u.test(char);
+  return /[\p{Lu}\p{Ll}]/u.test(char);
 }
 
 function isUpper(char) {
@@ -29,16 +31,28 @@ function isConsonant(char) {
   return char !== '' && CONSONANTS.includes(char.toLowerCase());
 }
 
+function findWord(words) {
+  return words.find((word) => word.length > 1 || !isUpper(word));
+}
+
 function isAllCaps(text, index) {
-  const previous = text[index - 1] ?? '';
-  const next = text[index + 1] ?? '';
+  const stepBack = APOSTROPHES.includes(text[index - 1]) ? 2 : 1;
+  const stepForward = APOSTROPHES.includes(text[index + 1]) ? 2 : 1;
+  const previous = text[index - stepBack] ?? '';
+  const next = text[index + stepForward] ?? '';
 
   if (!isUpper(text[index])) return false;
   if (isLetter(next)) return isUpper(next);
   if (isLetter(previous)) return isUpper(previous);
 
-  const following = text.slice(index + 1, index + 12);
-  return /^[\s,–—-]+\p{Lu}{2}/u.test(following);
+  const before = text.slice(Math.max(0, index - 60), index).split(SENTENCE_END).pop();
+  const after = text.slice(index + 1, index + 61).split(SENTENCE_END)[0];
+  const neighbours = [
+    findWord((before.match(/[\p{Lu}\p{Ll}]+/gu) ?? []).reverse()),
+    findWord(after.match(/[\p{Lu}\p{Ll}]+/gu) ?? []),
+  ].filter(Boolean);
+
+  return neighbours.length > 0 && neighbours.every((word) => word === word.toUpperCase());
 }
 
 function convert(input) {
@@ -52,7 +66,9 @@ function convert(input) {
     const next = text[i + 1] ?? '';
     const matchCase = (letter) => (char === lower ? letter : letter.toUpperCase());
 
-    if (APOSTROPHES.includes(char) && isConsonant(previous) && /[яюєї]/i.test(next)) {
+    const canDropApostrophe = isConsonant(previous) || /[ьй]/i.test(previous);
+
+    if (APOSTROPHES.includes(char) && canDropApostrophe && /[яюєїй]/i.test(next)) {
       continue;
     }
 
@@ -63,7 +79,15 @@ function convert(input) {
     }
 
     if (lower === 'ь') {
-      result += COMBINING_ACUTE;
+      if (!isConsonant(previous)) continue;
+
+      const vowel = AFTER_SOFT_SIGN[next.toLowerCase()];
+      if (vowel) {
+        result += isUpper(next) ? vowel.toUpperCase() : vowel;
+        i++;
+      } else {
+        result += matchCase('j');
+      }
       continue;
     }
 
